@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* ---- Mobile Base Resets ---- */
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+input, select, textarea {
+  -webkit-appearance: none;
+  border-radius: 0;
+}
+
+/* Prevent horizontal overflow globally */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Hide scrollbar for filter tabs */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@theme {
+  --color-gold-50: #fdfbf7;
+  --color-gold-100: #f9f3e6;
+  --color-gold-200: #f0e3c5;
+  --color-gold-300: #e5cd9b;
+  --color-gold-400: #d8b46b;
+  --color-gold-500: #c5a059;
+  --color-gold-600: #a68241;
+  --color-gold-700: #856434;
+  --color-gold-800: #6d502d;
+  --color-gold-900: #594127;
+
+  --color-navy-800: #151d33;
+  --color-navy-900: #0b132b;
+  --color-navy-950: #070c1c;
+
+  --color-sand-50: #fbfaf8;
+  --color-sand-100: #f5f2eb;
+  --color-sand-200: #e8e2d4;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", Inter, sans-serif;
+}
+
+@layer base {
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Glassmorphism & Luxury Utility Classes */
+.glass-panel {
+  background: rgba(11, 19, 43, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(197, 160, 89, 0.2);
+}
+
+.glass-card {
+  background: rgba(21, 29, 51, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #f9f3e6 0%, #d8b46b 50%, #c5a059 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border-glow {
+  box-shadow: 0 0 25px rgba(197, 160, 89, 0.15);
+}
+
+/* Keyframes & Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070c1c;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a3556;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a059;
+}
